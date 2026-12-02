@@ -1,0 +1,26 @@
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: builds-egress-no-ucar
+spec:
+  podSelector:
+    matchExpressions:
+      - key: component
+        operator: In
+        values: [image-builder, binderhub-build]   
+  policyTypes: [Egress]
+  egress:
+    - to:            
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: kube-system
+      ports:
+        - { port: 53, protocol: UDP }
+        - { port: 53, protocol: TCP }
+    - to:            
+        - ipBlock:
+            cidr: 0.0.0.0/0
+            except: [10.0.0.0/8, 172.16.0.0/12, 192.168.0.0/16, 169.254.0.0/16, 128.117.0.0/16]
+    - to:            
+        - ipBlock:
+            cidr: 128.117.41.0/24
