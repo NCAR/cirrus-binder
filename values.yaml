@@ -107,6 +107,9 @@ config:
 
     block_build_user_agents: "(bot|crawler|spider|Googlebot|bingbot)"
 
+    ban_networks:
+      206.187.212.0/22: "Access from this network has been blocked."
+
     about_message: |
       <p>Run by <a href="https://arc.ucar.edu">NCAR/CISL</a> on the CIRRUS
       Kubernetes cluster. This is a free, unauthenticated service offered on
