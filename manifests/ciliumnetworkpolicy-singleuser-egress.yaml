@@ -89,7 +89,7 @@ spec:
         - matchPattern: "*.earthdatacloud.nasa.gov"
         - matchPattern: "*.*.earthdatacloud.nasa.gov"
         - matchPattern: "*.noaa.gov"
-        - matchPattern: "*.ucar.edu"
+        - matchPattern: "**.ucar.edu"
         - matchPattern: "*.*.noaa.gov"
         - matchPattern: "*.usgs.gov"
         - matchPattern: "*.climate.copernicus.eu"
