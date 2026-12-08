@@ -1,0 +1,100 @@
+apiVersion: cilium.io/v2
+kind: CiliumNetworkPolicy
+metadata:
+  name: singleuser-egress-fqdn
+spec:
+  endpointSelector:
+    matchLabels:
+      app: jupyterhub
+      component: singleuser-server
+      release: binder
+  egress:
+    - toEndpoints:
+        - matchLabels:
+            k8s:io.kubernetes.pod.namespace: kube-system
+            k8s-app: kube-dns
+      toPorts:
+        - ports:
+            - port: "53"
+              protocol: UDP
+            - port: "53"
+              protocol: TCP
+          rules:
+            dns:
+              - matchPattern: "*"
+    - toFQDNs:
+        - matchName: github.com
+        - matchPattern: "*.github.com"
+        - matchPattern: "*.githubusercontent.com"
+        - matchPattern: "*.github.io"
+        - matchName: gitlab.com
+        - matchPattern: "*.gitlab.com"
+        - matchPattern: "*.gitlab.io"
+        - matchName: bitbucket.org
+        - matchPattern: "*.bitbucket.org"
+        - matchName: codeberg.org
+
+        - matchName: pypi.org
+        - matchName: files.pythonhosted.org
+        - matchName: conda.anaconda.org
+        - matchName: repo.anaconda.com
+        - matchPattern: "*.anaconda.org"
+        - matchName: prefix.dev
+        - matchPattern: "*.prefix.dev"
+        - matchName: cran.r-project.org
+        - matchName: cloud.r-project.org
+        - matchPattern: "*.r-project.org"
+        - matchName: bioconductor.org
+        - matchPattern: "*.bioconductor.org"
+        - matchName: packagemanager.posit.co
+        - matchName: pkg.julialang.org
+        - matchPattern: "*.pkg.julialang.org"
+        - matchPattern: "*.julialang.org"
+        - matchName: registry.npmjs.org
+        - matchName: crates.io
+        - matchPattern: "*.crates.io"
+
+        - matchName: huggingface.co
+        - matchPattern: "*.huggingface.co"
+        - matchPattern: "*.hf.co"
+        - matchName: download.pytorch.org
+        - matchName: openml.org
+        - matchPattern: "*.openml.org"
+
+        - matchName: zenodo.org
+        - matchPattern: "*.zenodo.org"
+        - matchName: figshare.com
+        - matchPattern: "*.figshare.com"
+        - matchName: osf.io
+        - matchPattern: "*.osf.io"
+        - matchName: datadryad.org
+        - matchName: dataverse.harvard.edu
+        - matchName: doi.org
+        - matchName: dx.doi.org
+        - matchName: arxiv.org
+        - matchName: export.arxiv.org
+
+        - matchName: s3.amazonaws.com
+        - matchPattern: "*.s3.amazonaws.com"
+        - matchPattern: "s3.*.amazonaws.com"
+        - matchPattern: "*.s3.*.amazonaws.com"
+        - matchPattern: "s3-*.amazonaws.com"
+        - matchPattern: "*.s3-*.amazonaws.com"
+        - matchName: storage.googleapis.com
+        - matchPattern: "*.storage.googleapis.com"
+        - matchPattern: "*.blob.core.windows.net"
+        - matchPattern: "*.osn.mghpcc.org"
+
+        - matchPattern: "*.earthdata.nasa.gov"
+        - matchPattern: "*.earthdatacloud.nasa.gov"
+        - matchPattern: "*.*.earthdatacloud.nasa.gov"
+        - matchPattern: "*.noaa.gov"
+        - matchPattern: "*.*.noaa.gov"
+        - matchPattern: "*.usgs.gov"
+        - matchPattern: "*.climate.copernicus.eu"
+        - matchPattern: "*.atmosphere.copernicus.eu"
+        - matchPattern: "*.pangeo.io"
+      toPorts:
+        - ports:
+            - port: "443"
+              protocol: TCP
