@@ -99,3 +99,12 @@ spec:
         - ports:
             - port: "443"
               protocol: TCP
+  egressDeny:
+    - toCIDRSet:
+        - cidr: 128.117.0.0/16
+          except:
+            - 128.117.41.0/24
+        - cidr: 10.0.0.0/8
+        - cidr: 172.16.0.0/12
+        - cidr: 192.168.0.0/16
+        - cidr: 169.254.0.0/16
