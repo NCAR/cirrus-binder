@@ -108,12 +108,35 @@ config:
     block_build_user_agents: "(bot|crawler|spider|Googlebot|bingbot)"
 
     ban_networks:
-      206.187.212.0/22: "Access from this network has been blocked."
+      206.187.212.0/22: "this network (206.187.212.0/22)"
 
     about_message: |
       <p>Run by <a href="https://arc.ucar.edu">NCAR/CISL</a> on the CIRRUS
       Kubernetes cluster. This is a free, unauthenticated service offered on
       a best-effort basis with no availability guarantee.</p>
+      <h3 id="acceptable-use">Acceptable Use</h3>
+      <p>These resources are provided free of charge by the U.S. National
+      Science Foundation National Center for Atmospheric Research (NSF NCAR)
+      through the CIRRUS platform, for atmospheric science research and
+      learning. Abuse of the platform will result in an immediate ban from
+      use.</p>
+      <p>Abuse means any use outside this intended purpose, including but not
+      limited to:</p>
+      <ul>
+        <li>Running proxies, VPNs, tunnels, relays, or other network services
+        for yourself or third parties</li>
+        <li>Cryptocurrency mining or other compute unrelated to research and
+        learning</li>
+        <li>Scanning, probing, or attempting to access systems, networks, or
+        data you are not authorized to use</li>
+        <li>Sending spam, hosting malware, or distributing illegal content</li>
+        <li>Automating launches or keeping sessions alive to get around usage
+        limits</li>
+        <li>Any activity that violates the
+        <a href="https://www.ucar.edu/terms-of-use">UCAR Terms of Use</a></li>
+      </ul>
+      <p>Activity on this service is logged and monitored. Report abuse or ask
+      questions at <a href="mailto:cirrus-admin@ucar.edu">cirrus-admin@ucar.edu</a>.</p>
 
     extra_header_html:
       01-google-analytics: |
@@ -230,10 +253,7 @@ jupyterhub:
         dnsPortsPrivateIPs: false
         nonPrivateIPs: false        
         privateIPs: false
-      egress:
-        - to:
-            - ipBlock:
-                cidr: 128.117.41.0/24
+      egress: []
 
   cull:
     enabled: true
